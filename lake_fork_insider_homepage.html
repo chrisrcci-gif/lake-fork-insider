@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lake Fork Insider | Fishing Reports, Tackle Guides & Trophy Bass Charters</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald for rugged outdoor headlines -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean UI & fishing icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        fork: {
+                            navy: '#0f232c',
+                            forest: '#163832',
+                            pine: '#235347',
+                            amber: '#d97706',
+                            gold: '#f59e0b',
+                            sand: '#f8f7f4',
+                            slate: '#334155',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-fork-sand text-slate-800 antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- =====================================================================
+         1. STICKY HEADER & NAVIGATION
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-fork-navy text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Custom Inline Bass SVG Icon -->
+                        <svg class="w-6 h-6 text-fork-navy" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21.5 11.2c-1.8-2.6-4.9-4.2-8.5-4.2-2.5 0-4.8.8-6.7 2.2L2.5 6.8c-.4-.3-1 0-1 .5v9.4c0 .5.6.8 1 .5l3.8-2.4c1.9 1.4 4.2 2.2 6.7 2.2 3.6 0 6.7-1.6 8.5-4.2.4-.5.4-1.1 0-1.6zM16 12.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display text-xl md:text-2xl tracking-wide uppercase font-bold text-white block leading-none">
+                            Lake Fork <span class="text-amber-400">Insider</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-slate-400 font-medium">Quitman &bull; Alba &bull; Emory, TX</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-semibold">
+                    <a href="#fishing-report" class="text-slate-200 hover:text-amber-400 transition-colors">Fishing Reports</a>
+                    <a href="#tackle-gear" class="text-slate-200 hover:text-amber-400 transition-colors">Tackle &amp; Gear</a>
+                    <a href="#guide-directory" class="text-slate-200 hover:text-amber-400 transition-colors">Fishing Guides</a>
+                    <a href="#trip-planning" class="text-slate-200 hover:text-amber-400 transition-colors">Boat Ramps &amp; Info</a>
+                    <a href="#waypoint-maps" class="text-slate-200 hover:text-amber-400 transition-colors">Waypoint Maps</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Button -->
+                <div class="flex items-center space-x-3">
+                    <a href="#waypoint-maps" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-fork-navy font-bold text-sm shadow transition-all">
+                        <i class="fa-solid fa-location-crosshairs mr-2"></i> Free GPS Spots
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg text-slate-200 hover:bg-slate-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-5 space-y-2">
+            <a href="#fishing-report" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Fishing Reports</a>
+            <a href="#tackle-gear" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Tackle &amp; Gear</a>
+            <a href="#guide-directory" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Fishing Guides</a>
+            <a href="#trip-planning" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Boat Ramps &amp; Info</a>
+            <a href="#waypoint-maps" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Waypoint Maps</a>
+            <div class="pt-2">
+                <a href="#guide-directory" class="mobile-nav-link block w-full text-center px-4 py-3 rounded-lg bg-amber-500 text-fork-navy font-bold text-sm">
+                    Book a Lake Fork Guide
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. LIVE-STYLE LAKE FORK CONDITIONS BAR (WITH SEASONAL PREVIEW TOGGLE)
+    ====================================================================== -->
+    <section aria-label="Lake Fork Current Conditions" class="bg-fork-forest text-white border-b border-emerald-900/80 shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <!-- Top Row: Live Status Indicator & Seasonal Preview Switcher -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-2.5 mb-2.5 border-b border-emerald-800/70">
+                <div class="flex items-center space-x-2 text-xs font-semibold tracking-wide uppercase">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                    </span>
+                    <span class="text-emerald-300">Lake Fork Conditions</span>
+                    <span class="text-slate-400 hidden sm:inline">&bull; Updated Weekly (SRA Gauge &amp; On-Water Reports)</span>
+                </div>
+
+                <!-- Interactive Season Preview Toggle -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] uppercase tracking-wider text-emerald-200/80 mr-1 font-medium">Preview Season:</span>
+                    <button data-season="winter" class="season-btn px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-fork-navy shadow-sm transition-all">Winter</button>
+                    <button data-season="spring" class="season-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-900/80 text-emerald-100 hover:bg-emerald-800 transition-all">Spring Spawn</button>
+                    <button data-season="summer" class="season-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-900/80 text-emerald-100 hover:bg-emerald-800 transition-all">Summer Deep</button>
+                    <button data-season="fall" class="season-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-900/80 text-emerald-100 hover:bg-emerald-800 transition-all">Fall Topwater</button>
+                </div>
+            </div>
+
+            <!-- Bottom Row: 5 Live Metric Pills -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs sm:text-sm">
+                <div class="bg-fork-navy/60 rounded-lg px-3 py-2 border border-emerald-800/50 flex items-center space-x-2.5">
+                    <i class="fa-solid fa-temperature-half text-amber-400 text-base"></i>
+                    <div>
+                        <span class="block text-[11px] text-slate-300 uppercase">Water Temp</span>
+                        <span id="cond-temp" class="font-bold text-white">51&deg;F &ndash; 54&deg;F</span>
+                    </div>
+                </div>
+                <div class="bg-fork-navy/60 rounded-lg px-3 py-2 border border-emerald-800/50 flex items-center space-x-2.5">
+                    <i class="fa-solid fa-water text-sky-400 text-base"></i>
+                    <div>
+                        <span class="block text-[11px] text-slate-300 uppercase">Lake Level</span>
+                        <span id="cond-level" class="font-bold text-white">402.45 ft (-0.55')</span>
+                    </div>
+                </div>
+                <div class="bg-fork-navy/60 rounded-lg px-3 py-2 border border-emerald-800/50 flex items-center space-x-2.5">
+                    <i class="fa-solid fa-eye text-emerald-400 text-base"></i>
+                    <div>
+                        <span class="block text-[11px] text-slate-300 uppercase">Water Clarity</span>
+                        <span id="cond-clarity" class="font-bold text-white">2&ndash;4 ft (Clear/Stained)</span>
+                    </div>
+                </div>
+                <div class="bg-fork-navy/60 rounded-lg px-3 py-2 border border-emerald-800/50 flex items-center space-x-2.5">
+                    <i class="fa-solid fa-bullseye text-amber-400 text-base"></i>
+                    <div>
+                        <span class="block text-[11px] text-slate-300 uppercase">Primary Pattern</span>
+                        <span id="cond-pattern" class="font-bold text-white">18&ndash;28' Creek Drops</span>
+                    </div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-fork-navy/60 rounded-lg px-3 py-2 border border-emerald-800/50 flex items-center space-x-2.5">
+                    <i class="fa-solid fa-wind text-slate-300 text-base"></i>
+                    <div>
+                        <span class="block text-[11px] text-slate-300 uppercase">Wind &amp; Weather</span>
+                        <span id="cond-wind" class="font-bold text-white">NNW 8&ndash;12 mph &bull; 56&deg;F</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. HERO SECTION WITH TROPHY BASS THEME & QUICK-JUMP SEARCH
+    ====================================================================== -->
+    <section class="relative bg-fork-navy text-white overflow-hidden">
+        <!-- Layered Outdoor Gradient & SVG Contour Topography Pattern -->
+        <div class="absolute inset-0 bg-gradient-to-br from-fork-navy via-fork-forest to-slate-900 opacity-95"></div>
+        <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="topo" width="120" height="120" patternUnits="userSpaceOnUse">
+                    <path d="M0 60 Q 30 20, 60 60 T 120 60" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+                    <path d="M0 90 Q 40 50, 80 90 T 120 90" fill="none" stroke="#34d399" stroke-width="1"/>
+                    <circle cx="60" cy="30" r="18" fill="none" stroke="#f59e0b" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#topo)"/>
+        </svg>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>Texas' #1 ShareLunker Trophy Bass Fishery</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.08] text-white">
+                        Fish Lake Fork Like a <span class="text-amber-400">Local Insider.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                        Weekly on-the-water fishing reports, proven timber &amp; grass tackle setups, vetted trophy bass guides, and safe boat-lane tips for every creek arm from Big Caney to Birch Creek.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                        <a href="#fishing-report" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-fork-navy font-extrabold text-base shadow-lg shadow-amber-500/20 transition-all">
+                            <i class="fa-solid fa-newspaper mr-2.5"></i> Read Latest Report
+                        </a>
+                        <a href="#guide-directory" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold text-base backdrop-blur-sm transition-all">
+                            <i class="fa-solid fa-compass mr-2.5 text-amber-400"></i> Find a Guide
+                        </a>
+                    </div>
+
+                    <!-- Quick-Jump / Search Bar -->
+                    <div class="pt-3 max-w-xl">
+                        <form id="hero-search-form" class="flex flex-col sm:flex-row gap-2 bg-slate-900/90 p-2 rounded-xl border border-slate-700 shadow-xl">
+                            <div class="relative flex-1 flex items-center">
+                                <i class="fa-solid fa-magnifying-glass text-slate-400 ml-3"></i>
+                                <input id="hero-search-input" type="text" placeholder="Search baits, creeks (e.g., 'Jigs', 'Crappie', 'LiveScope')..." class="w-full bg-transparent text-white placeholder-slate-400 text-sm px-3 py-2.5 focus:outline-none">
+                            </div>
+                            <button type="submit" class="px-5 py-2.5 rounded-lg bg-fork-pine hover:bg-emerald-700 text-white font-bold text-sm transition-colors">
+                                Quick Jump
+                            </button>
+                        </form>
+                        <div class="flex flex-wrap items-center gap-2 mt-2.5 text-xs text-slate-400">
+                            <span>Popular:</span>
+                            <button type="button" data-quick="jigs" class="quick-pill hover:text-amber-400 underline decoration-slate-600">Heavy Cover Jigs</button>
+                            <span>&bull;</span>
+                            <button type="button" data-quick="crappie" class="quick-pill hover:text-amber-400 underline decoration-slate-600">Bridge Crappie</button>
+                            <span>&bull;</span>
+                            <button type="button" data-quick="livescope" class="quick-pill hover:text-amber-400 underline decoration-slate-600">LiveScope Guides</button>
+                            <span>&bull;</span>
+                            <button type="button" data-quick="ramps" class="quick-pill hover:text-amber-400 underline decoration-slate-600">Public Ramps</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Card: Featured Trophy Catch & Slot Limit Quick Reference -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900/85 border border-slate-700/80 rounded-2xl p-6 shadow-2xl backdrop-blur-md space-y-5">
+                        <!-- Illustrated SVG Trophy Bass Banner -->
+                        <div class="relative rounded-xl overflow-hidden bg-gradient-to-tr from-fork-forest via-emerald-900 to-amber-900/60 p-5 border border-emerald-700/50">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded bg-amber-500 text-fork-navy font-extrabold text-[11px] uppercase tracking-wider mb-2">
+                                        Slot Limit Reminder
+                                    </span>
+                                    <h2 class="font-display text-2xl font-bold uppercase text-white">16" &ndash; 24" Protected Slot</h2>
+                                    <p class="text-xs text-emerald-100 mt-1">5 fish daily bag &bull; Only 1 bass 24" or longer may be retained (TPWD rules).</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
+                                    <i class="fa-solid fa-ruler-horizontal text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Lake Fork Stats -->
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
+                                <span class="block font-display text-xl sm:text-2xl font-bold text-amber-400">27,264</span>
+                                <span class="text-[11px] text-slate-400 uppercase font-medium">Surface Acres</span>
+                            </div>
+                            <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
+                                <span class="block font-display text-xl sm:text-2xl font-bold text-emerald-400">18.18 lb</span>
+                                <span class="text-[11px] text-slate-400 uppercase font-medium">Lake Record</span>
+                            </div>
+                            <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
+                                <span class="block font-display text-xl sm:text-2xl font-bold text-white">315 mi</span>
+                                <span class="text-[11px] text-slate-400 uppercase font-medium">Shoreline</span>
+                            </div>
+                        </div>
+
+                        <!-- Top Creek Hotspots Right Now -->
+                        <div class="space-y-2.5 pt-1">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                                <span>Active Creek Zones This Week</span>
+                                <span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Verified</span>
+                            </h3>
+                            <div class="flex items-center justify-between text-sm bg-slate-800/50 px-3.5 py-2.5 rounded-lg border border-slate-700/50">
+                                <span class="font-semibold text-white"><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i>Big Caney Creek</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">Timber Edges &bull; 16&ndash;24'</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm bg-slate-800/50 px-3.5 py-2.5 rounded-lg border border-slate-700/50">
+                                <span class="font-semibold text-white"><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i>Little Caney &amp; Dale Creek</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">Secondary Points &bull; 12&ndash;18'</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm bg-slate-800/50 px-3.5 py-2.5 rounded-lg border border-slate-700/50">
+                                <span class="font-semibold text-white"><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i>Hwy 154 &amp; 515 Bridges</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">Crappie Pilings &bull; 20&ndash;30'</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. LATEST WEEKLY FISHING REPORT PREVIEW (INTERACTIVE SPECIES TABS)
+    ====================================================================== -->
+    <section id="fishing-report" class="py-14 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 block mb-1">Weekly On-The-Water Intel</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-fork-navy">Latest Lake Fork Fishing Report</h2>
+            </div>
+            <div class="text-sm text-slate-600 flex items-center space-x-2">
+                <i class="fa-regular fa-calendar text-amber-600"></i>
+                <span>Report Date: <strong>December 8, 2026</strong> &bull; By Capt. Travis Miller</span>
+            </div>
+        </div>
+
+        <!-- Main Report Card -->
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <!-- Species Tab Bar -->
+            <div class="bg-slate-100 border-b border-slate-200 px-4 sm:px-6 pt-4 flex flex-wrap gap-2">
+                <button data-species="bass" class="species-tab px-5 py-3 rounded-t-xl font-bold text-sm bg-white text-fork-navy border-t-2 border-amber-500 shadow-sm flex items-center space-x-2 transition-all">
+                    <i class="fa-solid fa-fish text-amber-600"></i>
+                    <span>Largemouth Bass</span>
+                    <span class="ml-1.5 px-2 py-0.5 text-[10px] uppercase rounded-full bg-emerald-100 text-emerald-800 font-extrabold">Good</span>
+                </button>
+                <button data-species="crappie" class="species-tab px-5 py-3 rounded-t-xl font-semibold text-sm text-slate-600 hover:text-fork-navy hover:bg-white/60 flex items-center space-x-2 transition-all">
+                    <i class="fa-solid fa-fish-fins text-slate-500"></i>
+                    <span>Black &amp; White Crappie</span>
+                    <span class="ml-1.5 px-2 py-0.5 text-[10px] uppercase rounded-full bg-emerald-100 text-emerald-800 font-extrabold">Hot</span>
+                </button>
+                <button data-species="whitebass" class="species-tab px-5 py-3 rounded-t-xl font-semibold text-sm text-slate-600 hover:text-fork-navy hover:bg-white/60 flex items-center space-x-2 transition-all">
+                    <i class="fa-solid fa-water text-slate-500"></i>
+                    <span>White &amp; Yellow Bass</span>
+                    <span class="ml-1.5 px-2 py-0.5 text-[10px] uppercase rounded-full bg-amber-100 text-amber-800 font-extrabold">Fair</span>
+                </button>
+            </div>
+
+            <!-- Dynamic Report Body -->
+            <div class="p-6 sm:p-8">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Left Narrative -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="rep-badge" class="px-3 py-1 rounded-full bg-fork-navy text-amber-400 text-xs font-bold uppercase tracking-wide">
+                                Trophy Bite: Timber Drains &amp; Deep Points
+                            </span>
+                            <span id="rep-depth" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                                <i class="fa-solid fa-arrows-up-down mr-1 text-amber-600"></i> Active Depth: 16 &ndash; 26 Feet
+                            </span>
+                        </div>
+
+                        <h3 id="rep-headline" class="text-xl sm:text-2xl font-bold text-fork-navy leading-snug">
+                            Big Female Largemouth Stacking Up on Main-Lake Creek Channel Turns
+                        </h3>
+
+                        <p id="rep-summary" class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Cooling surface temperatures in the low 50s have pushed baitfish into deeper creek channels in Big Caney, White Oak, and Mustang Creek. Anglers targeting isolated standing timber adjacent to 20-foot drop-offs are connecting with quality 5 to 8+ pound overs. Slow down your presentation—fish are hugging tight to wood cover during midday sun.
+                        </p>
+
+                        <div class="bg-amber-50/80 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-1">
+                                <i class="fa-solid fa-lightbulb mr-1.5 text-amber-600"></i> Insider Water Clarity &amp; Structure Note
+                            </h4>
+                            <p id="rep-clarity-note" class="text-sm text-slate-700">
+                                Main lake around the dam and Hwy 154 bridge is running 3–4 ft visibility; upper creek arms near Alba and Yantis have a healthy green stain (1.5–2 ft) that warms faster in the afternoon.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Hot Baits & Action Box -->
+                    <div class="lg:col-span-5 bg-slate-50 rounded-xl p-5 border border-slate-200/80 flex flex-col justify-between space-y-5">
+                        <div>
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3 flex items-center">
+                                <i class="fa-solid fa-fire text-amber-600 mr-2"></i> Top Producing Baits This Week
+                            </h4>
+                            <ul id="rep-baits-list" class="space-y-2.5 text-sm">
+                                <li class="flex items-start space-x-2.5 bg-white p-2.5 rounded-lg border border-slate-200/70">
+                                    <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <div>
+                                        <span class="font-bold text-fork-navy block">3/4 oz Football &amp; Flipping Jigs</span>
+                                        <span class="text-xs text-slate-500">Black/Blue or Green Pumpkin w/ chunky craw trailer</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-2.5 bg-white p-2.5 rounded-lg border border-slate-200/70">
+                                    <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <div>
+                                        <span class="font-bold text-fork-navy block">1/2 oz Flutter &amp; Jigging Spoons</span>
+                                        <span class="text-xs text-slate-500">Chrome/Chartreuse worked vertically on timber edges</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-2.5 bg-white p-2.5 rounded-lg border border-slate-200/70">
+                                    <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <div>
+                                        <span class="font-bold text-fork-navy block">Suspending Jerkbaits (Shad Patterns)</span>
+                                        <span class="text-xs text-slate-500">Long 5–8 second pauses over secondary points</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-3">
+                            <a href="#tackle-gear" class="text-sm font-bold text-amber-700 hover:text-amber-600 flex items-center">
+                                Shop These Lures <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                            </a>
+                            <button id="subscribe-report-btn" class="px-4 py-2 rounded-lg bg-fork-navy hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                                <i class="fa-regular fa-envelope mr-1.5 text-amber-400"></i> Get Weekly Alerts
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. TOP LAKE FORK LURES & GEAR (FILTERABLE AFFILIATE SHOWCASE)
+    ====================================================================== -->
+    <section id="tackle-gear" class="py-14 md:py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 block mb-1">Battle-Tested Tackle Box</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-fork-navy">Top Lake Fork Lures &amp; Gear</h2>
+                    <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+                        Lake Fork's heavy standing timber and thick hydrilla destroy standard tackle. Here is the exact gear local anglers trust to land double-digit bass.
+                    </p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="gear-filters">
+                    <button data-filter="all" class="gear-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-fork-navy text-white shadow-sm transition-all">All Gear</button>
+                    <button data-filter="jigs" class="gear-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Jigs &amp; Plastics</button>
+                    <button data-filter="crankbaits" class="gear-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Crankbaits</button>
+                    <button data-filter="topwater" class="gear-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Topwater</button>
+                    <button data-filter="rods" class="gear-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Rods &amp; Line</button>
+                </div>
+            </div>
+
+            <!-- Affiliate Product Grid (Populated & Filtered via JS for clean maintainability) -->
+            <div id="gear-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards rendered by JS -->
+            </div>
+
+            <!-- Transparent Affiliate Disclosure Bar -->
+            <div class="mt-8 bg-fork-sand border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
+                <div class="flex items-start space-x-2.5">
+                    <i class="fa-solid fa-circle-info text-amber-600 text-base mt-0.5"></i>
+                    <p>
+                        <strong>Affiliate Disclosure:</strong> Lake Fork Insider participates in the Tackle Warehouse and Amazon Associates programs. When you buy through links on our site, we may earn a small commission at <strong>zero extra cost to you</strong>—helping keep our weekly fishing reports free.
+                    </p>
+                </div>
+                <a href="#footer-disclosures" class="text-fork-navy font-bold underline whitespace-nowrap">Full Disclosure</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. LAKE FORK FISHING GUIDE DIRECTORY (FILTERABLE + BOOKING MODAL)
+    ====================================================================== -->
+    <section id="guide-directory" class="py-14 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 block mb-1">USCG &amp; TPWD Licensed Captains</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-fork-navy">Lake Fork Fishing Guide Directory</h2>
+                <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+                    Book directly with experienced local captains—no middleman booking markups. Compare specialties, electronics packages, and starting rates.
+                </p>
+            </div>
+
+            <!-- Guide Filter Pills -->
+            <div class="flex flex-wrap gap-2" id="guide-filters">
+                <button data-guide-filter="all" class="guide-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-fork-forest text-white shadow-sm transition-all">All Guides</button>
+                <button data-guide-filter="trophy" class="guide-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Full-Day Trophy Bass</button>
+                <button data-guide-filter="livescope" class="guide-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">LiveScope / Electronics</button>
+                <button data-guide-filter="crappie" class="guide-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Crappie Trips</button>
+            </div>
+        </div>
+
+        <!-- Guide Cards Grid -->
+        <div id="guides-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- Guide Listing Callout Banner -->
+        <div class="mt-10 bg-gradient-to-r from-fork-navy to-fork-forest rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+            <div class="space-y-1.5 text-center md:text-left">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Are You a Licensed Lake Fork Guide or Lodge Owner?</span>
+                <h3 class="font-display text-2xl font-bold uppercase">Get Featured in Front of Thousands of Visiting Anglers</h3>
+                <p class="text-sm text-slate-300">Claim your verified captain profile or feature your waterfront cabins on Lake Fork Insider.</p>
+            </div>
+            <button id="partner-cta-btn" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-fork-navy font-extrabold text-sm whitespace-nowrap shadow-md transition-all">
+                List Your Guide Service
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. TRIP PLANNING & DIGITAL WAYPOINT PACK PROMO / LEAD CAPTURE
+    ====================================================================== -->
+    <section id="trip-planning" class="py-14 md:py-20 bg-slate-900 text-white border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400 block mb-1">Plan Your East Texas Trip</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase">Ramps, Timber Safety &amp; GPS Waypoint Maps</h2>
+                <p class="text-sm sm:text-base text-slate-300 mt-2">
+                    First time towing your bass boat to Lake Fork? Avoid prop damage in the standing timber and launch near the hottest seasonal creeks.
+                </p>
+            </div>
+
+            <!-- 3 Trip Planning Resource Cards -->
+            <div class="grid md:grid-cols-3 gap-6 mb-14">
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 hover:border-amber-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-anchor"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Public Boat Ramps &amp; Marinas</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Complete breakdown of SRA public ramps, launch fees, trailer parking capacity, and fuel/tackle hours at Lake Fork Marina, Oak Ridge, and Minnow Bucket.
+                        </p>
+                    </div>
+                    <button data-info-modal="ramps" class="info-modal-trigger text-sm font-bold text-amber-400 hover:text-amber-300 inline-flex items-center">
+                        View Ramp Directory <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 hover:border-amber-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Boat Lane &amp; Timber Safety</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Lake Fork is famous for submerged stumps and standing timber. Learn how to read the main north-south and east-west buoyed boat lanes safely at any water level.
+                        </p>
+                    </div>
+                    <button data-info-modal="safety" class="info-modal-trigger text-sm font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center">
+                        Read Timber Navigation Guide <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 hover:border-amber-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-bed"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Angler Cabins &amp; Boat Hookups</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Vetted motels, RV parks, and waterfront cabins in Alba, Quitman, and Yantis featuring covered boat slips, exterior charging outlets, and early-morning breakfast.
+                        </p>
+                    </div>
+                    <button data-info-modal="lodging" class="info-modal-trigger text-sm font-bold text-sky-400 hover:text-sky-300 inline-flex items-center">
+                        Explore Angler Lodging <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Digital Waypoint Pack Lead-Capture & Promo Box -->
+            <div id="waypoint-maps" class="bg-gradient-to-br from-fork-forest via-emerald-950 to-fork-navy border border-emerald-700/60 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-500 text-fork-navy text-xs font-extrabold uppercase tracking-wider">
+                            <i class="fa-solid fa-download mr-1.5"></i> Instant Digital Download (GPX / Lowrance / Garmin / Humminbird)
+                        </span>
+                        <h3 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white leading-tight">
+                            Lake Fork Seasonal GPS Waypoint &amp; Creek Hotspot Pack
+                        </h3>
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                            Stop idling aimlessly across 27,000 acres. Get <strong>45+ verified community waypoints</strong> covering safe creek-mouth entries, pond dams, roadbeds, and seasonal grass flats—plus a free 10-spot starter pack sent straight to your inbox.
+                        </p>
+                        <ul class="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm text-emerald-200 pt-1">
+                            <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Compatible with Lowrance, Garmin &amp; Humminbird</li>
+                            <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Includes submerged roadbeds &amp; pond dams</li>
+                            <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Color-coded by Spring, Summer, Fall &amp; Winter</li>
+                            <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Printable PDF creek map included</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lead Capture Form -->
+                    <div class="lg:col-span-5 bg-slate-900/90 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                        <h4 class="text-lg font-bold text-white mb-1">Get the Free 10-Waypoint Starter Pack</h4>
+                        <p class="text-xs text-slate-400 mb-4">Plus get our Friday Lake Fork Fishing Report email. Unsubscribe anytime.</p>
+
+                        <form id="waypoint-lead-form" class="space-y-3">
+                            <div>
+                                <label for="lead-name" class="block text-xs font-semibold text-slate-300 mb-1">First Name</label>
+                                <input id="lead-name" type="text" required placeholder="e.g., Cody" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label for="lead-email" class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
+                                <input id="lead-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label for="lead-unit" class="block text-xs font-semibold text-slate-300 mb-1">Fishfinder Brand</label>
+                                <select id="lead-unit" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-500">
+                                    <option value="garmin">Garmin (.adm / .gpx)</option>
+                                    <option value="lowrance">Lowrance (.usr / .gpx)</option>
+                                    <option value="humminbird">Humminbird (.hwr / .gpx)</option>
+                                    <option value="pdf">Printable PDF Map Only</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-fork-navy font-extrabold text-sm shadow-lg transition-all">
+                                Send My Free GPS Spots <i class="fa-solid fa-paper-plane ml-1.5"></i>
+                            </button>
+                        </form>
+                        <div id="lead-success-msg" class="hidden mt-3 p-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-xs font-medium">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Success! Your 10-Waypoint Starter Pack and GPX download link are on the way to your inbox.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CLEAN FOOTER WITH AFFILIATE DISCLOSURE, PARTNER CTA & LINKS
+    ====================================================================== -->
+    <footer id="footer-disclosures" class="bg-fork-navy text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+                <!-- Col 1: Brand -->
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-fork-navy font-bold">
+                            <i class="fa-solid fa-fish"></i>
+                        </div>
+                        <span class="font-display text-xl font-bold uppercase text-white">Lake Fork <span class="text-amber-400">Insider</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Independent fishing reports, seasonal lure breakdowns, and local trip planning resources for Lake Fork Reservoir in Wood, Rains, and Hopkins Counties, Texas.
+                    </p>
+                    <div class="flex space-x-3 pt-1">
+                        <a href="#" aria-label="Facebook" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-fork-navy flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#" aria-label="YouTube" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-fork-navy flex items-center justify-center transition-colors"><i class="fa-brands fa-youtube text-sm"></i></a>
+                        <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-fork-navy flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Fishing Resources -->
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-3.5">Fishing &amp; Reports</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#fishing-report" class="hover:text-amber-400 transition-colors">Weekly Lake Fork Fishing Report</a></li>
+                        <li><a href="#tackle-gear" class="hover:text-amber-400 transition-colors">Best Spring Spawn Lures</a></li>
+                        <li><a href="#tackle-gear" class="hover:text-amber-400 transition-colors">Heavy Timber Jig &amp; Line Guide</a></li>
+                        <li><a href="#guide-directory" class="hover:text-amber-400 transition-colors">Lake Fork Bass &amp; Crappie Guides</a></li>
+                        <li><a href="#waypoint-maps" class="hover:text-amber-400 transition-colors">GPS Waypoint &amp; Creek Maps</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Lake Info -->
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-3.5">Lake Info &amp; Safety</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#trip-planning" class="hover:text-amber-400 transition-colors">Public Boat Ramps &amp; Marinas</a></li>
+                        <li><a href="#trip-planning" class="hover:text-amber-400 transition-colors">Standing Timber Boat Lane Guide</a></li>
+                        <li><a href="#trip-planning" class="hover:text-amber-400 transition-colors">Angler Cabins &amp; RV Hookups</a></li>
+                        <li><a href="https://tpwd.texas.gov" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">TPWD Lake Fork Slot Limits <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i></a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Partner / Advertise CTA -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Partner With Us</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Own a local tackle shop, marina, cabin rental, or guide service around Alba, Emory, or Quitman?
+                    </p>
+                    <button id="footer-partner-btn" class="w-full py-2 px-3 rounded-lg bg-fork-pine hover:bg-emerald-700 text-white font-bold text-xs transition-colors">
+                        Advertise or List Your Business
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Legal & Affiliate Disclosure -->
+            <div class="pt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[11px] text-slate-500">
+                <p class="max-w-3xl leading-relaxed">
+                    <strong>Affiliate &amp; Editorial Disclosure:</strong> Lake Fork Insider is reader-supported. Some outbound links to Tackle Warehouse, Bass Pro Shops, and Amazon are affiliate links; if you purchase tackle through these links, we earn a referral commission at no added cost to you. Always verify current water levels with the Sabine River Authority (SRA) and regulations with Texas Parks &amp; Wildlife before launching.
+                </p>
+                <p class="whitespace-nowrap">&copy; 2026 Lake Fork Insider. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         INTERACTIVE MODALS (GUIDE BOOKING REQUEST & INFO/NOTIFICATION MODAL)
+    ====================================================================== -->
+    <!-- 1. Guide Trip Request Modal -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="bg-fork-navy text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold block">Direct Captain Inquiry</span>
+                    <h3 id="modal-guide-name" class="font-display text-xl font-bold uppercase">Request Trip Availability</h3>
+                </div>
+                <button id="close-booking-modal" aria-label="Close Modal" class="text-slate-400 hover:text-white p-1.5 rounded-lg">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <form id="booking-form" class="p-6 space-y-4">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-center justify-between">
+                    <span><strong>Selected Specialty:</strong> <span id="modal-guide-specialty">Full-Day Trophy Bass</span></span>
+                    <span class="font-extrabold text-fork-navy" id="modal-guide-rate">$550 / day</span>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
+                        <input type="text" required placeholder="John Davis" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
+                        <input type="tel" required placeholder="(214) 555-0192" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Trip Date *</label>
+                        <input type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Number of Anglers</label>
+                        <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500">
+                            <option>1 Angler</option>
+                            <option selected>2 Anglers</option>
+                            <option>3 Anglers</option>
+                            <option>Multi-Boat Group (4+)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Trip Notes (Technique, Experience Level, Launch Ramp)</label>
+                    <textarea rows="2" placeholder="e.g., Looking to learn deep timber LiveScope or Carolina rigging..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" id="cancel-booking-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-fork-navy font-extrabold text-sm shadow-md transition-all">
+                        Send Availability Request
+                    </button>
+                </div>
+            </form>
+
+            <div id="booking-confirmation" class="hidden p-8 text-center space-y-3">
+                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="text-xl font-bold text-fork-navy">Availability Request Sent!</h4>
+                <p class="text-sm text-slate-600">
+                    We've forwarded your trip dates directly to <strong id="confirm-guide-name">your selected captain</strong>. Expect a call or text back within a few hours (usually after they get off the water!).
+                </p>
+                <button id="done-booking-btn" class="mt-2 px-6 py-2.5 rounded-xl bg-fork-navy text-white font-bold text-sm">Back to Lake Fork Insider</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Reusable Info / Toast Notification Modal (Replaces alert() cleanly) -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-fork-forest text-white px-6 py-4 flex items-center justify-between">
+                <h3 id="info-modal-title" class="font-display text-lg font-bold uppercase tracking-wide">Lake Fork Insider Info</h3>
+                <button id="close-info-modal" aria-label="Close" class="text-slate-300 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="info-modal-body" class="text-sm text-slate-700 leading-relaxed"></p>
+                <div class="flex justify-end">
+                    <button id="ok-info-modal" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-fork-navy font-bold text-sm">Got It</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: INTERACTIVITY, SEASONAL DATA, FILTERS & MODALS
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ---------------------------------------------------------------
+               1. MOBILE NAVIGATION TOGGLE
+            --------------------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            /* ---------------------------------------------------------------
+               2. SEASONAL LAKE CONDITIONS PREVIEW SWITCHER
+            --------------------------------------------------------------- */
+            const seasonData = {
+                winter: {
+                    temp: "51°F – 54°F",
+                    level: "402.45 ft (-0.55')",
+                    clarity: "2–4 ft (Clear/Stained)",
+                    pattern: "18–28' Creek Drops",
+                    wind: "NNW 8–12 mph • 56°F"
+                },
+                spring: {
+                    temp: "62°F – 68°F",
+                    level: "403.10 ft (+0.10')",
+                    clarity: "1.5–3 ft (Stained)",
+                    pattern: "2–8' Pockets & Grass",
+                    wind: "SSE 12–16 mph • 74°F"
+                },
+                summer: {
+                    temp: "83°F – 87°F",
+                    level: "401.80 ft (-1.20')",
+                    clarity: "3–5 ft (Clear Main Lake)",
+                    pattern: "18–30' Roadbeds & Night",
+                    wind: "S 7–11 mph • 94°F"
+                },
+                fall: {
+                    temp: "66°F – 72°F",
+                    level: "402.15 ft (-0.85')",
+                    clarity: "2–3.5 ft (Light Stain)",
+                    pattern: "Topwater & Creek Backs",
+                    wind: "ENE 9–13 mph • 76°F"
+                }
+            };
+
+            const seasonBtns = document.querySelectorAll('.season-btn');
+            seasonBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const season = btn.dataset.season;
+                    const data = seasonData[season];
+                    if (!data) return;
+
+                    // Update active button styles
+                    seasonBtns.forEach(b => {
+                        b.className = 'season-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-900/80 text-emerald-100 hover:bg-emerald-800 transition-all';
+                    });
+                    btn.className = 'season-btn px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-fork-navy shadow-sm transition-all';
+
+                    // Update metric values
+                    document.getElementById('cond-temp').textContent = data.temp;
+                    document.getElementById('cond-level').textContent = data.level;
+                    document.getElementById('cond-clarity').textContent = data.clarity;
+                    document.getElementById('cond-pattern').textContent = data.pattern;
+                    document.getElementById('cond-wind').textContent = data.wind;
+                });
+            });
+
+            /* ---------------------------------------------------------------
+               3. WEEKLY FISHING REPORT INTERACTIVE SPECIES TABS
+            --------------------------------------------------------------- */
+            const speciesReports = {
+                bass: {
+                    badge: "Trophy Bite: Timber Drains & Deep Points",
+                    depth: "Active Depth: 16 – 26 Feet",
+                    headline: "Big Female Largemouth Stacking Up on Main-Lake Creek Channel Turns",
+                    summary: "Cooling surface temperatures in the low 50s have pushed baitfish into deeper creek channels in Big Caney, White Oak, and Mustang Creek. Anglers targeting isolated standing timber adjacent to 20-foot drop-offs are connecting with quality 5 to 8+ pound overs. Slow down your presentation—fish are hugging tight to wood cover during midday sun.",
+                    clarityNote: "Main lake around the dam and Hwy 154 bridge is running 3–4 ft visibility; upper creek arms near Alba and Yantis have a healthy green stain (1.5–2 ft) that warms faster in the afternoon.",
+                    baits: [
+                        { name: "3/4 oz Football & Flipping Jigs", desc: "Black/Blue or Green Pumpkin w/ chunky craw trailer" },
+                        { name: "1/2 oz Flutter & Jigging Spoons", desc: "Chrome/Chartreuse worked vertically on timber edges" },
+                        { name: "Suspending Jerkbaits (Shad Patterns)", desc: "Long 5–8 second pauses over secondary points" }
+                    ]
+                },
+                crappie: {
+                    badge: "Limit Bite: Bridge Pilings & Brush Piles",
+                    depth: "Active Depth: 20 – 32 Feet",
+                    headline: "Slab Black & White Crappie Stacked Tight on Hwy 154 & 515 Bridges",
+                    summary: "Crappie fishing is red-hot right now for anglers using forward-facing sonar or vertical jigging around concrete bridge columns and submerged brush in 22 to 30 feet of water. Minnows under slip-corks and 1/16 oz hand-tied hair jigs are quickly producing 25-fish limits.",
+                    clarityNote: "Look for shad clouds suspended 15–20 feet down near main channel bends; slabs are sitting just underneath the bait schools.",
+                    baits: [
+                        { name: "Live Lake Fork Minnows", desc: "Rigged on a #2 Aberdeen hook 18\" above a 1/4 oz egg sinker" },
+                        { name: "1/16 oz Monkey Milk Soft Plastic Jigs", desc: "Slow vertical drop right above marked fish on sonar" },
+                        { name: "Chartreuse / Black Marabou Hair Jigs", desc: "Dead-sticked around bridge pilings in stained water" }
+                    ]
+                },
+                whitebass: {
+                    badge: "Schooling Action: Main Lake Humps",
+                    depth: "Active Depth: 18 – 28 Feet",
+                    headline: "Sand Bass Grouping Up on Windy Main-Lake Humpy Points",
+                    summary: "White bass and yellow bass are schooling tight to hard-bottom humps near the dam and main lake intersections. Watch for diving gulls in the afternoon—once you locate a school on side-imaging, drop a slab spoon straight to the bottom and rip it 3–4 feet up.",
+                    clarityNote: "Wind-blown points with 2–3 ft visibility are holding the most active feeding schools.",
+                    baits: [
+                        { name: "3/4 oz White Slab Spoons", desc: "Vertical jigged off bottom on main-lake humps" },
+                        { name: "1/4 oz Road Runner Underspins", desc: "Slow-rolled through suspended schools" },
+                        { name: "2.8\" Swimbait on 1/4 oz Jighead", desc: "Pearl white or electric shad pattern" }
+                    ]
+                }
+            };
+
+            const speciesTabs = document.querySelectorAll('.species-tab');
+            speciesTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const key = tab.dataset.species;
+                    const report = speciesReports[key];
+                    if (!report) return;
+
+                    // Update tab styling
+                    speciesTabs.forEach(t => {
+                        t.className = 'species-tab px-5 py-3 rounded-t-xl font-semibold text-sm text-slate-600 hover:text-fork-navy hover:bg-white/60 flex items-center space-x-2 transition-all';
+                    });
+                    tab.className = 'species-tab px-5 py-3 rounded-t-xl font-bold text-sm bg-white text-fork-navy border-t-2 border-amber-500 shadow-sm flex items-center space-x-2 transition-all';
+
+                    // Update content
+                    document.getElementById('rep-badge').textContent = report.badge;
+                    document.getElementById('rep-depth').innerHTML = `<i class="fa-solid fa-arrows-up-down mr-1 text-amber-600"></i> ${report.depth}`;
+                    document.getElementById('rep-headline').textContent = report.headline;
+                    document.getElementById('rep-summary').textContent = report.summary;
+                    document.getElementById('rep-clarity-note').textContent = report.clarityNote;
+
+                    const baitsList = document.getElementById('rep-baits-list');
+                    baitsList.innerHTML = report.baits.map((b, idx) => `
+                        <li class="flex items-start space-x-2.5 bg-white p-2.5 rounded-lg border border-slate-200/70">
+                            <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                            <div>
+                                <span class="font-bold text-fork-navy block">${b.name}</span>
+                                <span class="text-xs text-slate-500">${b.desc}</span>
+                            </div>
+                        </li>
+                    `).join('');
+                });
+            });
+
+            /* ---------------------------------------------------------------
+               4. TOP LAKE FORK LURES & GEAR AFFILIATE GRID + FILTERING
+            --------------------------------------------------------------- */
+            const gearItems = [
+                {
+                    id: 1,
+                    category: "jigs",
+                    categoryLabel: "Jigs & Plastics",
+                    name: "Santone Lures 3/4 oz Piglet Football & Timber Jig",
+                    price: "$5.49",
+                    rating: "4.9",
+                    reviews: 142,
+                    proTip: "Heavy weedguard deflects off Lake Fork's gnarly submerged oak limbs. Pair with a Black/Blue sapphire craw.",
+                    retailer: "Tackle Warehouse",
+                    badge: "Top Timber Pick"
+                },
+                {
+                    id: 2,
+                    category: "jigs",
+                    categoryLabel: "Jigs & Plastics",
+                    name: "Zoom Magnum Lizard (8-Inch) – Carolina Rig Pack",
+                    price: "$6.29",
+                    rating: "4.8",
+                    reviews: 318,
+                    proTip: "An East Texas legend on secondary points and pond dams. Watermelon Red and Green Pumpkin Magic are must-haves.",
+                    retailer: "Amazon",
+                    badge: "Fork Classic"
+                },
+                {
+                    id: 3,
+                    category: "crankbaits",
+                    categoryLabel: "Crankbaits",
+                    name: "Strike King 6XD Deep Diving Crankbait",
+                    price: "$8.99",
+                    rating: "4.9",
+                    reviews: 264,
+                    proTip: "Deflects cleanly off timber tops in 14–18 ft. Sexy Shad and Citrus Shad dominate along main creek ledges.",
+                    retailer: "Tackle Warehouse",
+                    badge: "Ledge Winner"
+                },
+                {
+                    id: 4,
+                    category: "topwater",
+                    categoryLabel: "Topwater",
+                    name: "River2Sea Whopper Plopper 110 / 130",
+                    price: "$14.99",
+                    rating: "4.8",
+                    reviews: 510,
+                    proTip: "Cover massive stretches of shallow hydrilla and stump flats at dawn. Upgrade to 2X strong treble hooks for big overs.",
+                    retailer: "Amazon",
+                    badge: "Dawn Trophy Bait"
+                },
+                {
+                    id: 5,
+                    category: "rods",
+                    categoryLabel: "Rods & Line",
+                    name: "Dobyns Champion XP 7'6\" Heavy Flipping & Jig Rod",
+                    price: "$269.99",
+                    rating: "5.0",
+                    reviews: 94,
+                    proTip: "You need serious backbone to winch a 9-pounder out of 20-foot standing timber before she wraps you up.",
+                    retailer: "Tackle Warehouse",
+                    badge: "Editor's Choice"
+                },
+                {
+                    id: 6,
+                    category: "rods",
+                    categoryLabel: "Rods & Line",
+                    name: "Seaguar InvizX 100% Fluorocarbon (20 lb Test)",
+                    price: "$24.99",
+                    rating: "4.9",
+                    reviews: 620,
+                    proTip: "Never drop below 17–20 lb fluoro when pitching jigs or Carolina rigging around Lake Fork's abrasive bark.",
+                    retailer: "Amazon",
+                    badge: "Abrasion Shield"
+                }
+            ];
+
+            const gearGrid = document.getElementById('gear-grid');
+            const gearFilterBtns = document.querySelectorAll('.gear-filter-btn');
+
+            function renderGear(filter = 'all') {
+                const filtered = filter === 'all' ? gearItems : gearItems.filter(item => item.category === filter);
+                gearGrid.innerHTML = filtered.map(item => `
+                    <div class="bg-fork-sand rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-lg hover:border-amber-400/70 transition-all">
+                        <div>
+                            <!-- Top Badges & Price -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-fork-navy text-amber-400 text-[11px] font-bold uppercase tracking-wider">
+                                    ${item.badge}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-fork-navy font-extrabold text-xs">
+                                    ${item.price}
+                                </span>
+                            </div>
+
+                            <!-- Illustrated Tackle Visual Header -->
+                            <div class="h-28 rounded-xl bg-gradient-to-br from-fork-forest to-slate-800 mb-4 p-4 flex items-center justify-between text-white relative overflow-hidden">
+                                <div class="z-10">
+                                    <span class="text-[10px] uppercase tracking-widest text-emerald-300 font-bold block">${item.categoryLabel}</span>
+                                    <div class="flex items-center space-x-1 text-amber-400 text-xs mt-1">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <span class="text-white font-bold ml-1">${item.rating}</span>
+                                        <span class="text-slate-300">(${item.reviews})</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-fish-fins text-5xl text-white/15 -rotate-12"></i>
+                            </div>
+
+                            <h3 class="font-bold text-base text-fork-navy leading-snug mb-2">${item.name}</h3>
+
+                            <!-- Lake Fork Pro Tip Box -->
+                            <div class="bg-white rounded-xl p-3 border border-slate-200/80 mb-4">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 block mb-0.5">
+                                    <i class="fa-solid fa-compass mr-1"></i> Lake Fork Pro Tip:
+                                </span>
+                                <p class="text-xs text-slate-600 leading-relaxed">${item.proTip}</p>
+                            </div>
+                        </div>
+
+                        <!-- Affiliate CTA Button -->
+                        <button type="button" data-item-name="${item.name}" data-retailer="${item.retailer}" class="affiliate-click-btn w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-fork-navy font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-sm transition-all">
+                            <span>Check Price on ${item.retailer}</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                // Attach clean preview modal listener to affiliate buttons
+                document.querySelectorAll('.affiliate-click-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const itemName = btn.dataset.itemName;
+                        const retailer = btn.dataset.retailer;
+                        openInfoModal(
+                            "Affiliate Link Preview",
+                            `In your live site, clicking this button redirects the angler to <strong>${retailer}</strong> via your tagged affiliate URL for <strong>"${itemName}"</strong>—crediting you with a commission on their entire cart.`
+                        );
+                    });
+                });
+            }
+
+            gearFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    gearFilterBtns.forEach(b => {
+                        b.className = 'gear-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+                    });
+                    btn.className = 'gear-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-fork-navy text-white shadow-sm transition-all';
+                    renderGear(btn.dataset.filter);
+                });
+            });
+
+            renderGear('all');
+
+            /* ---------------------------------------------------------------
+               5. LAKE FORK FISHING GUIDE DIRECTORY + BOOKING MODAL
+            --------------------------------------------------------------- */
+            const guidesData = [
+                {
+                    id: "g1",
+                    name: "Capt. Travis Miller",
+                    business: "Big Caney Trophy Guide Service",
+                    tags: ["trophy", "livescope"],
+                    specialtyLabel: "Full-Day Trophy Bass & LiveScope",
+                    rating: "5.0",
+                    tripsCount: "180+ Reviews",
+                    boat: "21' Skeeter FXR21 Apex • Dual Garmin LiveScope",
+                    rate: "$575 / Full Day (1–2 Anglers)",
+                    featured: true,
+                    bio: "18 years guiding full-time on Lake Fork. Specializes in deep standing-timber structure, heavy jigs, and teaching anglers how to read forward-facing sonar."
+                },
+                {
+                    id: "g2",
+                    name: "Capt. Brett Hawkins",
+                    business: "Fork Timber & Grass Charters",
+                    tags: ["trophy"],
+                    specialtyLabel: "Full-Day Trophy Bass (Power & Grass)",
+                    rating: "4.9",
+                    tripsCount: "135+ Reviews",
+                    boat: "21' Bass Cat Cougar • Power-Poles & Lowrance HDS",
+                    rate: "$550 / Full Day (1–2 Anglers)",
+                    featured: true,
+                    bio: "Tournament veteran focused on shallow hydrilla flats, frogs, chatterbaits, and Carolina rigging secondary points from Alba to Little Caney."
+                },
+                {
+                    id: "g3",
+                    name: "Capt. Wayne Reynolds",
+                    business: "East Texas Slab Crappie Guides",
+                    tags: ["crappie", "livescope"],
+                    specialtyLabel: "Crappie Trips & Bridge Pilings",
+                    rating: "4.9",
+                    tripsCount: "210+ Reviews",
+                    boat: "22' Center Console Pontoon/Bay • LiveScope",
+                    rate: "$425 / Half-Day (Up to 3 Anglers)",
+                    featured: false,
+                    bio: "Family-friendly guided crappie trips around Hwy 154, Hwy 515, and brush piles. All rods, live minnows, and fish cleaning included."
+                }
+            ];
+
+            const guidesGrid = document.getElementById('guides-grid');
+            const guideFilterBtns = document.querySelectorAll('.guide-filter-btn');
+
+            function renderGuides(filter = 'all') {
+                const filtered = filter === 'all' ? guidesData : guidesData.filter(g => g.tags.includes(filter));
+                guidesGrid.innerHTML = filtered.map(g => `
+                    <div class="bg-white rounded-2xl border ${g.featured ? 'border-amber-400 ring-1 ring-amber-400/30' : 'border-slate-200'} p-6 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                ${g.featured
+                                    ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wide"><i class="fa-solid fa-award mr-1"></i>Featured Captain</span>'
+                                    : '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wide">Verified Captain</span>'}
+                                <div class="text-xs font-bold text-fork-navy flex items-center">
+                                    <i class="fa-solid fa-star text-amber-500 mr-1"></i> ${g.rating} <span class="text-slate-400 font-normal ml-1">(${g.tripsCount})</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3.5 mb-3">
+                                <div class="w-12 h-12 rounded-full bg-fork-navy text-amber-400 font-display text-lg font-bold flex items-center justify-center shrink-0">
+                                    ${g.name.split(' ').slice(1).map(n => n[0]).join('')}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg text-fork-navy leading-tight">${g.name}</h3>
+                                    <p class="text-xs font-semibold text-amber-700">${g.business}</p>
+                                </div>
+                            </div>
+
+                            <div class="inline-block px-3 py-1 rounded-lg bg-fork-sand text-fork-forest text-xs font-bold mb-3">
+                                ${g.specialtyLabel}
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${g.bio}</p>
+
+                            <div class="space-y-1.5 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/70 mb-5">
+                                <div class="flex items-center">
+                                    <i class="fa-solid fa-ship text-fork-pine w-5"></i>
+                                    <span>${g.boat}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa-solid fa-tag text-amber-600 w-5"></i>
+                                    <span class="font-bold text-fork-navy">${g.rate}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" data-guide-name="${g.name}" data-guide-spec="${g.specialtyLabel}" data-guide-rate="${g.rate}" class="open-booking-btn w-full py-3 px-4 rounded-xl bg-fork-navy hover:bg-fork-forest text-white font-bold text-sm transition-colors flex items-center justify-center">
+                            <i class="fa-regular fa-calendar-check mr-2 text-amber-400"></i> Request Trip / Check Availability
+                        </button>
+                    </div>
+                `).join('');
+
+                // Attach booking modal triggers
+                document.querySelectorAll('.open-booking-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        openBookingModal(btn.dataset.guideName, btn.dataset.guideSpec, btn.dataset.guideRate);
+                    });
+                });
+            }
+
+            guideFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    guideFilterBtns.forEach(b => {
+                        b.className = 'guide-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all';
+                    });
+                    btn.className = 'guide-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-fork-forest text-white shadow-sm transition-all';
+                    renderGuides(btn.dataset.guideFilter);
+                });
+            });
+
+            renderGuides('all');
+
+            /* ---------------------------------------------------------------
+               6. MODAL CONTROLS (BOOKING MODAL & REUSABLE INFO MODAL)
+            --------------------------------------------------------------- */
+            const bookingModal = document.getElementById('booking-modal');
+            const bookingForm = document.getElementById('booking-form');
+            const bookingConfirm = document.getElementById('booking-confirmation');
+
+            function openBookingModal(guideName, specialty, rate) {
+                document.getElementById('modal-guide-name').textContent = `Book ${guideName}`;
+                document.getElementById('confirm-guide-name').textContent = guideName;
+                document.getElementById('modal-guide-specialty').textContent = specialty;
+                document.getElementById('modal-guide-rate').textContent = rate;
+                bookingForm.classList.remove('hidden');
+                bookingConfirm.classList.add('hidden');
+                bookingModal.classList.remove('hidden');
+            }
+
+            function closeBookingModal() {
+                bookingModal.classList.add('hidden');
+            }
+
+            document.getElementById('close-booking-modal').addEventListener('click', closeBookingModal);
+            document.getElementById('cancel-booking-btn').addEventListener('click', closeBookingModal);
+            document.getElementById('done-booking-btn').addEventListener('click', closeBookingModal);
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                bookingForm.classList.add('hidden');
+                bookingConfirm.classList.remove('hidden');
+                bookingForm.reset();
+            });
+
+            // Info Modal
+            const infoModal = document.getElementById('info-modal');
+            function openInfoModal(title, htmlContent) {
+                document.getElementById('info-modal-title').textContent = title;
+                document.getElementById('info-modal-body').innerHTML = htmlContent;
+                infoModal.classList.remove('hidden');
+            }
+            function closeInfoModal() {
+                infoModal.classList.add('hidden');
+            }
+
+            document.getElementById('close-info-modal').addEventListener('click', closeInfoModal);
+            document.getElementById('ok-info-modal').addEventListener('click', closeInfoModal);
+
+            // Trip Planning Info Triggers
+            const infoContentMap = {
+                ramps: {
+                    title: "Public Boat Ramps & Marinas",
+                    body: "<strong>Top Public Launches:</strong><br>&bull; <strong>Hwy 154 Public Ramp (SRA):</strong> Centrally located near the bridge with ample trailer parking.<br>&bull; <strong>FM 515 East &amp; West Ramps:</strong> Best access to Big Caney and Little Caney Creeks.<br>&bull; <strong>Lake Fork Marina (FM 17):</strong> Full-service tackle shop, non-ethanol fuel, and protected launch."
+                },
+                safety: {
+                    title: "Boat Lane & Timber Safety",
+                    body: "Lake Fork has <strong>thousands of acres of standing and submerged timber</strong>. Always run inside the marked main north-south and east-west buoyed boat lanes when on plane, idle out carefully when exiting lanes into creek arms, and always wear your kill-switch lanyard."
+                },
+                lodging: {
+                    title: "Angler Cabins & Boat Hookups",
+                    body: "Looking for bass-boat friendly lodging? Popular angler stays include waterfront cabins along FM 17 and FM 515 in Alba and Yantis, plus motels in Quitman and Emory featuring drive-through trailer parking and exterior 110V battery charging hookups."
+                }
+            };
+
+            document.querySelectorAll('.info-modal-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = infoContentMap[btn.dataset.infoModal];
+                    if (item) openInfoModal(item.title, item.body);
+                });
+            });
+
+            // Partner / Advertise CTAs
+            const partnerTriggers = [
+                document.getElementById('partner-cta-btn'),
+                document.getElementById('footer-partner-btn')
+            ];
+            partnerTriggers.forEach(btn => {
+                if (!btn) return;
+                btn.addEventListener('click', () => {
+                    openInfoModal(
+                        "Partner With Lake Fork Insider",
+                        "<strong>Local Monetization &amp; Sponsorship Options:</strong><br>&bull; <strong>Featured Guide Listing:</strong> $49/mo for priority placement + direct booking leads.<br>&bull; <strong>Marina / Cabin Sponsor Banner:</strong> $99/mo across all weekly fishing reports.<br>&bull; Contact <em>partners@lakeforkinsider.com</em> to claim your spot."
+                    );
+                });
+            });
+
+            // Weekly Report Subscribe Button
+            document.getElementById('subscribe-report-btn').addEventListener('click', () => {
+                document.getElementById('waypoint-maps').scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('lead-email').focus();
+            });
+
+            /* ---------------------------------------------------------------
+               7. WAYPOINT LEAD CAPTURE & HERO QUICK-JUMP SEARCH
+            --------------------------------------------------------------- */
+            const leadForm = document.getElementById('waypoint-lead-form');
+            const leadSuccess = document.getElementById('lead-success-msg');
+
+            leadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                leadSuccess.classList.remove('hidden');
+                leadForm.reset();
+            });
+
+            // Hero Quick-Jump Search
+            function handleQuickJump(rawQuery) {
+                const q = rawQuery.trim().toLowerCase();
+                if (!q) return;
+
+                if (q.includes('crappie')) {
+                    document.querySelector('[data-species="crappie"]').click();
+                    document.getElementById('fishing-report').scrollIntoView({ behavior: 'smooth' });
+                } else if (q.includes('jig') || q.includes('lure') || q.includes('crank') || q.includes('topwater') || q.includes('rod')) {
+                    if (q.includes('jig')) document.querySelector('[data-filter="jigs"]').click();
+                    else if (q.includes('crank')) document.querySelector('[data-filter="crankbaits"]').click();
+                    else if (q.includes('topwater')) document.querySelector('[data-filter="topwater"]').click();
+                    else if (q.includes('rod')) document.querySelector('[data-filter="rods"]').click();
+                    else document.querySelector('[data-filter="all"]').click();
+                    document.getElementById('tackle-gear').scrollIntoView({ behavior: 'smooth' });
+                } else if (q.includes('livescope') || q.includes('guide') || q.includes('charter')) {
+                    if (q.includes('livescope')) document.querySelector('[data-guide-filter="livescope"]').click();
+                    else document.querySelector('[data-guide-filter="all"]').click();
+                    document.getElementById('guide-directory').scrollIntoView({ behavior: 'smooth' });
+                } else if (q.includes('ramp') || q.includes('timber') || q.includes('cabin') || q.includes('safety')) {
+                    document.getElementById('trip-planning').scrollIntoView({ behavior: 'smooth' });
+                } else if (q.includes('waypoint') || q.includes('gps') || q.includes('map')) {
+                    document.getElementById('waypoint-maps').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    document.getElementById('fishing-report').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleQuickJump(document.getElementById('hero-search-input').value);
+            });
+
+            document.querySelectorAll('.quick-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const kw = pill.dataset.quick;
+                    document.getElementById('hero-search-input').value = pill.textContent;
+                    handleQuickJump(kw);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
